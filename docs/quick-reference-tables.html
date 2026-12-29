@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SY0-801 Quick-Reference Tables | CertAtlas</title>
+<meta name="description" content="Free, unofficial CertAtlas study guide for CompTIA Security+ SY0-801: SY0-801 Quick-Reference Tables.">
+<link rel="canonical" href="https://certatlas-study.github.io/comptia-security-plus-sy0-801-study-guide/docs/quick-reference-tables.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><a class="brand" href="../index.html">CertAtlas · CompTIA Security+ SY0-801</a>
+<nav aria-label="Study guide"><a href="../index.html">Home</a><a href="quick-reference-tables.html" aria-current="page">Quick reference</a><a href="sample-flashcards.html">Sample flashcards</a><a href="study-roadmap-4-weeks.html">4-week roadmap</a><a href="sy0-801-study-roadmap-article.html">Full roadmap guide</a></nav></header>
+<main id="content">
+<h1 id="sy0-801-quick-reference-tables">SY0-801 Quick-Reference Tables</h1>
+<p>Scannable comparison tables for the CompTIA Security+ V8 (SY0-801) exam. Use them for review, not as a substitute for the official objectives. Objective numbers are given where they help you find the topic in the official document.</p>
+<p><a href="../index.html">Back to README</a> · <a href="sample-flashcards.html">Sample flashcards</a> · <a href="study-roadmap-4-weeks.html">4-week roadmap</a></p>
+<hr />
+<h2 id="1-cryptography-comparison">1. Cryptography comparison</h2>
+<h3 id="symmetric-vs-asymmetric-vs-hashing">Symmetric vs. asymmetric vs. hashing</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Symmetric encryption</th>
+<th>Asymmetric encryption</th>
+<th>Hashing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keys</td>
+<td>One shared secret key</td>
+<td>Public/private key pair</td>
+<td>No key (except HMAC, which uses a secret key)</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>Fast, suited to bulk data</td>
+<td>Slow, suited to small amounts of data</td>
+<td>Fast</td>
+</tr>
+<tr>
+<td>Main security goals</td>
+<td>Confidentiality (with AEAD modes, also integrity)</td>
+<td>Key exchange, digital signatures, identity</td>
+<td>Integrity; password storage (with salt and a slow algorithm)</td>
+</tr>
+<tr>
+<td>Common examples</td>
+<td>AES-256, ChaCha20</td>
+<td>RSA, ECC, Diffie-Hellman / ECDHE</td>
+<td>SHA-256, SHA-3; bcrypt, Argon2, PBKDF2 for passwords</td>
+</tr>
+<tr>
+<td>Typical exam trigger</td>
+<td>"Encrypt a large database or disk"</td>
+<td>"Exchange keys securely" or "prove who signed it"</td>
+<td>"Verify a download was not altered"</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="key-concepts">Key concepts</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>What it means</th>
+<th>Remember</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Digital signature</td>
+<td>Sender hashes the message and signs the hash with the <strong>sender's private key</strong>; the receiver verifies with the <strong>sender's public key</strong></td>
+<td>Provides integrity, authentication, and non-repudiation. It does <strong>not</strong> encrypt the message.</td>
+</tr>
+<tr>
+<td>Perfect forward secrecy (PFS)</td>
+<td>Each session uses temporary (ephemeral) keys, so stealing a long-term private key later does not decrypt past sessions</td>
+<td>Enabled by ephemeral Diffie-Hellman (DHE/ECDHE)</td>
+</tr>
+<tr>
+<td>Salting</td>
+<td>Adding a unique random value to each password before hashing</td>
+<td>Defeats rainbow tables and hides identical passwords</td>
+</tr>
+<tr>
+<td>Key stretching</td>
+<td>Running a password through many iterations of a slow function</td>
+<td>Slows down brute-force attacks on stolen hashes</td>
+</tr>
+<tr>
+<td>HMAC</td>
+<td>Hash combined with a secret key</td>
+<td>Integrity <strong>and</strong> authenticity of a message</td>
+</tr>
+<tr>
+<td>Collision</td>
+<td>Two different inputs producing the same hash</td>
+<td>Why older hashes such as MD5 and SHA-1 are deprecated for security use</td>
+</tr>
+<tr>
+<td>Tokenization</td>
+<td>Replacing sensitive data with a random token mapped in a secure vault</td>
+<td>Often used to reduce PCI DSS scope</td>
+</tr>
+<tr>
+<td>Data masking</td>
+<td>Hiding part of a value, e.g. <code>****1234</code></td>
+<td>Protects display and test data; the original may still exist</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="key-storage-hardware">Key storage hardware</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th></th>
+<th>TPM (Trusted Platform Module)</th>
+<th>HSM (Hardware Security Module)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Form</td>
+<td>Chip on a device's motherboard</td>
+<td>Dedicated appliance, card, or cloud service</td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>One device</td>
+<td>Many systems across an organization</td>
+</tr>
+<tr>
+<td>Typical use</td>
+<td>Disk encryption keys (e.g. BitLocker), measured boot, device identity</td>
+<td>Certificate authority root keys, payment keys, high-volume cryptographic operations</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="certificates-and-revocation">Certificates and revocation</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PKI</td>
+<td>The system of certificate authorities, certificates, and policies that binds public keys to identities</td>
+</tr>
+<tr>
+<td>CA / RA</td>
+<td>Certificate authority issues and signs certificates; registration authority verifies identity requests</td>
+</tr>
+<tr>
+<td>CRL</td>
+<td>Certificate revocation list downloaded from the CA; can be large and slightly out of date</td>
+</tr>
+<tr>
+<td>OCSP</td>
+<td>Online check of a single certificate's status with the CA</td>
+</tr>
+<tr>
+<td>OCSP stapling</td>
+<td>The web server attaches a recent, signed OCSP response to the TLS handshake, which improves privacy and speed</td>
+</tr>
+<tr>
+<td>CSR</td>
+<td>Certificate signing request sent to a CA</td>
+</tr>
+<tr>
+<td>Wildcard certificate</td>
+<td>Covers one level of subdomains, e.g. <code>*.example.com</code></td>
+</tr>
+<tr>
+<td>Self-signed certificate</td>
+<td>Signed by its own key; fine for internal testing, not trusted publicly</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="2-common-secure-ports-and-protocols">2. Common secure ports and protocols</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Protocol</th>
+<th>Port(s)</th>
+<th>Replaces / secures</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SSH, SFTP, SCP</td>
+<td>TCP 22</td>
+<td>Telnet (TCP 23), FTP (TCP 20/21)</td>
+<td>Encrypted remote administration and file transfer; prefer key-based authentication</td>
+</tr>
+<tr>
+<td>FTPS</td>
+<td>TCP 990 (implicit) or 21 (explicit)</td>
+<td>Plain FTP</td>
+<td>FTP protected by TLS</td>
+</tr>
+<tr>
+<td>DNS</td>
+<td>UDP/TCP 53</td>
+<td>—</td>
+<td>Plain DNS is unencrypted</td>
+</tr>
+<tr>
+<td>DNS over TLS (DoT)</td>
+<td>TCP 853</td>
+<td>Plain DNS</td>
+<td>Encrypts DNS queries</td>
+</tr>
+<tr>
+<td>DNS over HTTPS (DoH)</td>
+<td>TCP 443</td>
+<td>Plain DNS</td>
+<td>DNS queries inside HTTPS</td>
+</tr>
+<tr>
+<td>DNSSEC</td>
+<td>UDP/TCP 53</td>
+<td>—</td>
+<td><strong>Signs</strong> DNS records for integrity and authenticity; does not encrypt them</td>
+</tr>
+<tr>
+<td>Kerberos</td>
+<td>TCP/UDP 88</td>
+<td>NTLM (legacy)</td>
+<td>Ticket-based authentication; needs synchronized clocks</td>
+</tr>
+<tr>
+<td>HTTP / HTTPS</td>
+<td>TCP 80 / TCP 443</td>
+<td>HTTP</td>
+<td>HTTPS uses TLS</td>
+</tr>
+<tr>
+<td>SMTPS</td>
+<td>TCP 465 (implicit TLS) or 587 (STARTTLS)</td>
+<td>SMTP 25</td>
+<td>Encrypted mail submission</td>
+</tr>
+<tr>
+<td>IMAPS</td>
+<td>TCP 993</td>
+<td>IMAP 143</td>
+<td>Encrypted mail retrieval</td>
+</tr>
+<tr>
+<td>POP3S</td>
+<td>TCP 995</td>
+<td>POP3 110</td>
+<td>Encrypted mail retrieval</td>
+</tr>
+<tr>
+<td>LDAP / LDAPS</td>
+<td>TCP 389 / TCP 636</td>
+<td>LDAP</td>
+<td>LDAPS encrypts directory queries</td>
+</tr>
+<tr>
+<td>SMB</td>
+<td>TCP 445</td>
+<td>SMBv1</td>
+<td>Disable SMBv1; block 445 at the internet perimeter</td>
+</tr>
+<tr>
+<td>RDP</td>
+<td>TCP 3389</td>
+<td>—</td>
+<td>Do not expose directly to the internet; use a VPN or jump host</td>
+</tr>
+<tr>
+<td>SNMP</td>
+<td>UDP 161 (queries), 162 (traps)</td>
+<td>SNMPv1/v2c</td>
+<td>SNMPv3 adds authentication and encryption</td>
+</tr>
+<tr>
+<td>Syslog</td>
+<td>UDP 514 / TCP 6514 (TLS)</td>
+<td>Plain syslog</td>
+<td>Use TLS for tamper-resistant log shipping</td>
+</tr>
+<tr>
+<td>NTP</td>
+<td>UDP 123</td>
+<td>—</td>
+<td>Time sync matters for logs, Kerberos, and certificates</td>
+</tr>
+<tr>
+<td>RADIUS</td>
+<td>UDP 1812 (authentication), 1813 (accounting)</td>
+<td>Local device accounts</td>
+<td>Common for Wi-Fi and VPN; encrypts only the password</td>
+</tr>
+<tr>
+<td>TACACS+</td>
+<td>TCP 49</td>
+<td>Local device accounts</td>
+<td>Common for network device administration; encrypts the whole packet</td>
+</tr>
+<tr>
+<td>IPsec</td>
+<td>UDP 500 (IKE), UDP 4500 (NAT-T)</td>
+<td>PPTP</td>
+<td>ESP provides encryption and integrity; AH provides integrity only</td>
+</tr>
+<tr>
+<td>DHCP</td>
+<td>UDP 67/68</td>
+<td>—</td>
+<td>Watch for rogue DHCP servers</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="quick-contrasts">Quick contrasts</h3>
+<ul>
+<li><strong>DNSSEC vs. DoH/DoT:</strong> DNSSEC protects <em>integrity</em> (records are genuine); DoH and DoT protect <em>confidentiality</em> (queries cannot be read).</li>
+<li><strong>Tunnel mode vs. transport mode (IPsec):</strong> Tunnel mode protects the whole original packet and is typical for site-to-site VPNs; transport mode protects only the payload and is typical host-to-host.</li>
+<li><strong>RADIUS vs. TACACS+:</strong> RADIUS combines authentication and authorization and is common for network access; TACACS+ separates authentication, authorization, and accounting and is common for device administration.</li>
+</ul>
+<hr />
+<h2 id="3-incident-response-lifecycle">3. Incident response lifecycle</h2>
+<p>The phases below follow the widely taught NIST SP 800-61 incident handling model. NIST SP 800-61 Revision 3 (2025) reorganizes incident response around the NIST CSF 2.0 functions, but the phase names remain common in study material and exam scenarios.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Goal</th>
+<th>Typical activities</th>
+<th>Common mistake to avoid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Preparation</td>
+<td>Be ready before anything happens</td>
+<td>Incident response plan and playbooks, trained team, contact list, logging and monitoring, jump bag, tabletop exercises</td>
+<td>Treating preparation as a one-time document instead of an ongoing program</td>
+</tr>
+<tr>
+<td>2. Detection and analysis</td>
+<td>Confirm whether an incident occurred and understand it</td>
+<td>Triage alerts, validate indicators of compromise (IoCs) and attack (IoAs), determine scope, severity, and affected assets, start documentation</td>
+<td>Declaring an incident closed as a false positive without checking scope</td>
+</tr>
+<tr>
+<td>3. Containment</td>
+<td>Stop the incident from spreading</td>
+<td>Isolate hosts or VLANs, block command-and-control traffic, disable compromised accounts, <strong>preserve volatile evidence</strong> such as RAM</td>
+<td>Wiping or rebooting a system before collecting volatile evidence</td>
+</tr>
+<tr>
+<td>4. Eradication</td>
+<td>Remove the cause</td>
+<td>Remove malware, backdoors, and persistence, patch the root-cause vulnerability, reset compromised credentials</td>
+<td>Removing malware but leaving the entry point open</td>
+</tr>
+<tr>
+<td>5. Recovery</td>
+<td>Return to normal operations safely</td>
+<td>Restore from known-clean backups, rebuild or reimage, validate systems, monitor closely for reinfection</td>
+<td>Restoring from a backup taken after the compromise began</td>
+</tr>
+<tr>
+<td>6. Lessons learned</td>
+<td>Improve for next time</td>
+<td>Post-incident review (often blameless), root-cause report, update playbooks, controls, and training</td>
+<td>Skipping the review once systems are back up</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="digital-forensics-essentials">Digital forensics essentials</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Key point</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Order of volatility</td>
+<td>Collect the most volatile data first: CPU registers and cache → RAM → network state and running processes → disk → remote logs and backups</td>
+</tr>
+<tr>
+<td>Chain of custody</td>
+<td>Document who collected, handled, transferred, and stored each piece of evidence, and when</td>
+</tr>
+<tr>
+<td>Integrity</td>
+<td>Hash forensic images (e.g. SHA-256) and work on copies, not originals</td>
+</tr>
+<tr>
+<td>Legal hold</td>
+<td>Preserve relevant data and pause routine deletion when litigation or investigation requires it</td>
+</tr>
+<tr>
+<td>NetFlow vs. PCAP</td>
+<td>NetFlow records connection metadata (who, where, how much); PCAP records full packet contents</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="4-zero-trust-and-iam-controls">4. Zero Trust and IAM controls</h2>
+<h3 id="zero-trust-architecture-nist-sp-800-207">Zero Trust architecture (NIST SP 800-207)</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Plane</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Policy engine (PE)</td>
+<td>Control plane</td>
+<td>Decides whether to grant access using identity, device posture, and risk signals</td>
+</tr>
+<tr>
+<td>Policy administrator (PA)</td>
+<td>Control plane</td>
+<td>Establishes or shuts down the connection between subject and resource based on the PE decision</td>
+</tr>
+<tr>
+<td>Policy enforcement point (PEP)</td>
+<td>Data plane</td>
+<td>Sits in the path of actual traffic and enforces the decision (allow, monitor, terminate)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Core idea:</strong> never trust implicitly based on network location. Authenticate and authorize every access request, apply least privilege, and keep evaluating.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Related term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Implicit trust zone</td>
+<td>The area behind a PEP where traffic is treated as trusted; Zero Trust aims to shrink it to the minimum</td>
+</tr>
+<tr>
+<td>Microsegmentation</td>
+<td>Dividing networks into small zones so workloads are isolated and lateral movement is limited</td>
+</tr>
+<tr>
+<td>ZTNA</td>
+<td>Zero Trust Network Access: per-application, identity- and posture-based access instead of broad network access</td>
+</tr>
+<tr>
+<td>SASE / SSE</td>
+<td>Cloud-delivered security combining networking (SASE includes SD-WAN) with services such as ZTNA, secure web gateway, CASB, and firewall-as-a-service</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="aaa">AAA</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Question answered</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Authentication</td>
+<td>Who are you?</td>
+<td>Password plus a FIDO2 security key</td>
+</tr>
+<tr>
+<td>Authorization</td>
+<td>What are you allowed to do?</td>
+<td>Role grants read-only access to a database</td>
+</tr>
+<tr>
+<td>Accounting</td>
+<td>What did you do?</td>
+<td>Logs of logins, commands, and session length</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="access-control-models">Access control models</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Who decides access</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RBAC (role-based)</td>
+<td>Permissions assigned to job roles</td>
+<td>Most enterprise environments</td>
+</tr>
+<tr>
+<td>ABAC (attribute-based)</td>
+<td>Rules using user, resource, and context attributes (time, location, device)</td>
+<td>Dynamic, Zero Trust-style cloud access</td>
+</tr>
+<tr>
+<td>MAC (mandatory)</td>
+<td>System-enforced labels and clearances</td>
+<td>Military and government systems</td>
+</tr>
+<tr>
+<td>DAC (discretionary)</td>
+<td>The resource owner sets permissions</td>
+<td>File system ACLs such as NTFS</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="federation-and-authentication-protocols">Federation and authentication protocols</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Protocol</th>
+<th>Format</th>
+<th>Purpose</th>
+<th>Typical scenario</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SAML 2.0</td>
+<td>XML</td>
+<td>Authentication and authorization assertions between an identity provider and a service provider</td>
+<td>Workforce single sign-on to enterprise SaaS apps</td>
+</tr>
+<tr>
+<td>OAuth 2.0</td>
+<td>JSON tokens</td>
+<td><strong>Delegated authorization</strong>: lets an app act on a user's behalf with limited scope</td>
+<td>"Allow this app to read your calendar"</td>
+</tr>
+<tr>
+<td>OpenID Connect (OIDC)</td>
+<td>JWT ID token</td>
+<td><strong>Authentication</strong> layer built on top of OAuth 2.0</td>
+<td>"Sign in with..." buttons on web and mobile apps</td>
+</tr>
+<tr>
+<td>FIDO2 / WebAuthn</td>
+<td>Public-key challenge-response bound to the site's origin</td>
+<td>Phishing-resistant authentication (passkeys, security keys)</td>
+<td>Stopping adversary-in-the-middle phishing proxies</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="privileged-access">Privileged access</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PAM (privileged access management)</td>
+<td>Vaults privileged credentials, controls checkout, and records sessions</td>
+</tr>
+<tr>
+<td>Just-in-time (JIT) access</td>
+<td>Grants elevated rights only when needed and for a limited time</td>
+</tr>
+<tr>
+<td>Least privilege</td>
+<td>Gives each user, service, or process only the access required for its task</td>
+</tr>
+<tr>
+<td>Separation of duties</td>
+<td>Splits critical tasks so no single person can complete a sensitive action alone</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="5-ai-security-risks-objective-26">5. AI security risks (Objective 2.6)</h2>
+<p>Objective 2.6 asks you to <em>summarize</em> threats and vulnerabilities associated with AI usage. Learn to define each term and tell similar terms apart.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>What it means</th>
+<th>Example or contrast</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prompt injection</td>
+<td>Input crafted to override the model's instructions</td>
+<td><strong>Direct:</strong> the user types the malicious instruction. <strong>Indirect:</strong> the instruction is hidden in a web page, email, or document the AI reads.</td>
+</tr>
+<tr>
+<td>Jailbreaking</td>
+<td>Prompts designed to bypass a model's safety restrictions</td>
+<td>Related to prompt injection, but the goal is specifically to defeat safety guardrails</td>
+</tr>
+<tr>
+<td>Poisoning</td>
+<td>Tampering with training or fine-tuning data so the model learns the wrong behavior</td>
+<td>Mislabeled samples planted in a public dataset used for fine-tuning</td>
+</tr>
+<tr>
+<td>Model manipulation</td>
+<td>Altering a model's behavior or parameters after training</td>
+<td>Tampering with stored model weights or a model file in the supply chain</td>
+</tr>
+<tr>
+<td>Evasion</td>
+<td>Crafting input at inference time so a model misclassifies it</td>
+<td>Malware modified slightly so an ML-based detector labels it benign</td>
+</tr>
+<tr>
+<td>Data loss</td>
+<td>Sensitive data leaving through prompts, outputs, logs, or integrations</td>
+<td>Employees pasting source code or customer records into an unapproved public chatbot</td>
+</tr>
+<tr>
+<td>Privacy</td>
+<td>Exposure of personal data through training data, prompts, or model responses</td>
+<td>A model revealing personal details that appeared in its training data</td>
+</tr>
+<tr>
+<td>Hallucinations</td>
+<td>Confident output that is false</td>
+<td>An AI coding assistant inventing a package name that attackers then register with malware</td>
+</tr>
+<tr>
+<td>Bias</td>
+<td>Systematically skewed results caused by skewed data or design</td>
+<td>A screening model that consistently disadvantages one group</td>
+</tr>
+<tr>
+<td>Explainability</td>
+<td>Whether people can understand why a model produced an output</td>
+<td>Needed for audits, accountability, and investigating AI-related incidents</td>
+</tr>
+<tr>
+<td>Ethical considerations</td>
+<td>Fairness, accountability, transparency, and appropriate use of AI</td>
+<td>Deciding when a human must review an AI decision that affects people</td>
+</tr>
+<tr>
+<td>Session hijacking</td>
+<td>Taking over an authenticated AI session or its tokens</td>
+<td>Stealing a session token to read another user's AI chat history</td>
+</tr>
+<tr>
+<td>Code execution</td>
+<td>A model or agent running code, or its output being executed, in a way an attacker can influence</td>
+<td>AI-generated code run automatically without review, or an agent with tool access executing attacker-supplied commands</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="where-else-ai-appears-in-sy0-801">Where else AI appears in SY0-801</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Objective</th>
+<th>AI topic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.4 Vulnerabilities and attack surfaces</td>
+<td>Large language models (LLMs) as an attack surface</td>
+</tr>
+<tr>
+<td>2.5 Indicators of malicious activity</td>
+<td>Deepfakes as part of social engineering</td>
+</tr>
+<tr>
+<td>4.6 Automation and orchestration</td>
+<td>AI capabilities (agentic, chatbot, predictive analysis, AI-augmented baselines) and guardrails</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="common-ai-risk-mitigations">Common AI risk mitigations</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Mitigations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sensitive data in public AI tools (shadow AI)</td>
+<td>AI acceptable use policy, DLP or CASB controls on unsanctioned AI services, approved enterprise AI with suitable data-retention terms</td>
+</tr>
+<tr>
+<td>Prompt injection and excessive agency</td>
+<td>Treat model input and retrieved content as untrusted, give agents least-privilege tool access, require human approval for high-impact actions</td>
+</tr>
+<tr>
+<td>Hallucinated or insecure output</td>
+<td>Human review, software composition analysis and code scanning, verify packages and links before use</td>
+</tr>
+<tr>
+<td>Poisoning and model manipulation</td>
+<td>Trusted data sources, dataset validation, model integrity checks and signing, access control on model artifacts</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<p><em>Unofficial study aid. Not affiliated with, sponsored by, or endorsed by CompTIA, Inc. "CompTIA" and "Security+" are registered trademarks of CompTIA, Inc. Original study content only; no exam dumps or recalled exam questions, and no guarantee of passing.</em></p>
+</main>
+<footer>
+<h2>Disclaimer</h2><p>This repository is an <strong>unofficial, independent study aid</strong>. It is <strong>not affiliated with, sponsored by, endorsed by, or approved by CompTIA, Inc.</strong> "CompTIA" and "Security+" are registered trademarks of CompTIA, Inc., used here only to identify the exam this guide is written for.</p>
+<p>All content is original study material aligned to the publicly published SY0-801 exam objectives. It contains <strong>no exam dumps and no recalled or real exam questions</strong>, and it <strong>does not guarantee</strong> that you will pass the exam.</p><p>This study material was created by CertAtlas using AI.</p><p><a href="https://github.com/certatlas-study/comptia-security-plus-sy0-801-study-guide">View this study guide on GitHub</a></p>
+</footer>
+</body>
+</html>

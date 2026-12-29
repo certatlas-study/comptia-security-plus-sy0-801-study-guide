@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SY0-801 Sample Flashcards: 15 Active-Recall Prompts | CertAtlas</title>
+<meta name="description" content="Free, unofficial CertAtlas study guide for CompTIA Security+ SY0-801: SY0-801 Sample Flashcards: 15 Active-Recall Prompts.">
+<link rel="canonical" href="https://certatlas-study.github.io/comptia-security-plus-sy0-801-study-guide/docs/sample-flashcards.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><a class="brand" href="../index.html">CertAtlas · CompTIA Security+ SY0-801</a>
+<nav aria-label="Study guide"><a href="../index.html">Home</a><a href="quick-reference-tables.html">Quick reference</a><a href="sample-flashcards.html" aria-current="page">Sample flashcards</a><a href="study-roadmap-4-weeks.html">4-week roadmap</a><a href="sy0-801-study-roadmap-article.html">Full roadmap guide</a></nav></header>
+<main id="content">
+<h1 id="sy0-801-sample-flashcards-15-active-recall-prompts">SY0-801 Sample Flashcards: 15 Active-Recall Prompts</h1>
+<p>Fifteen original recall prompts for CompTIA Security+ V8 (SY0-801), three for each domain. Read the question, answer it in your own words (out loud or on paper), then click <strong>Show answer</strong> to check yourself. Mark any prompt you missed and come back to it the next day.</p>
+<p>These are study prompts written for this guide. They are <strong>not</strong> exam questions.</p>
+<p><a href="../index.html">Back to README</a> · <a href="quick-reference-tables.html">Quick-reference tables</a> · <a href="study-roadmap-4-weeks.html">4-week roadmap</a></p>
+<hr />
+<h2 id="domain-1--general-security-concepts-16">Domain 1 · General Security Concepts (16%)</h2>
+<h3 id="1-control-categories-vs-control-types">1. Control categories vs. control types</h3>
+<p>What are the four <strong>categories</strong> of security controls, and what are the six <strong>functional types</strong>?</p>
+<details>
+<summary>Show answer</summary>
+<p><strong>Categories:</strong> technical, managerial, operational, physical.</p>
+<p><strong>Functional types:</strong> preventive, deterrent, detective, corrective, compensating, directive.</p>
+<p>A single control can belong to one category and one or more types. For example, a security camera is a <em>physical</em> control that is mainly <em>detective</em> (and can also <em>deter</em>).</p>
+</details>
+<h3 id="2-change-management">2. Change management</h3>
+<p>Before a production change is approved, which change management elements should be documented, and why does each matter?</p>
+<details>
+<summary>Show answer</summary>
+<ul>
+<li><strong>Change request and approval</strong> (often by a change advisory board): makes sure the change is authorized and reviewed.</li>
+<li><strong>Impact analysis:</strong> identifies affected systems, users, and security controls.</li>
+<li><strong>Testing or sandbox results:</strong> shows the change works and does not weaken security.</li>
+<li><strong>Backout (rollback) plan:</strong> lets the team undo the change quickly if it fails.</li>
+<li><strong>Maintenance window:</strong> limits disruption to users and operations.</li>
+<li><strong>Documentation updates after deployment:</strong> keeps diagrams, procedures, and asset records accurate.</li>
+</ul>
+<p>Emergency changes may use expedited approval, but they still need a rollback plan and a review afterward.</p>
+</details>
+<h3 id="3-tpm-vs-hsm">3. TPM vs. HSM</h3>
+<p>How does a TPM differ from an HSM, and when would you use each?</p>
+<details>
+<summary>Show answer</summary>
+<p>A <strong>TPM</strong> is a chip on an individual device's motherboard. It stores that device's keys, supports disk encryption such as BitLocker, and records boot measurements.</p>
+<p>An <strong>HSM</strong> is a tamper-resistant appliance, card, or cloud service that manages keys for many systems, such as certificate authority root keys or payment keys, and performs high-volume cryptographic operations.</p>
+<p>Use a TPM to protect one endpoint; use an HSM to protect enterprise or organization-wide keys.</p>
+</details>
+<hr />
+<h2 id="domain-2--threats-vulnerabilities-and-attacks-24">Domain 2 · Threats, Vulnerabilities, and Attacks (24%)</h2>
+<h3 id="4-password-attacks">4. Password attacks</h3>
+<p>How do password spraying, credential stuffing, and brute force differ?</p>
+<details>
+<summary>Show answer</summary>
+<ul>
+<li><strong>Password spraying:</strong> tries a few common passwords against many accounts, which helps avoid account lockouts.</li>
+<li><strong>Credential stuffing:</strong> reuses username and password pairs leaked from another service, relying on password reuse.</li>
+<li><strong>Brute force:</strong> tries many passwords against one account.</li>
+</ul>
+<p>Mitigations include MFA (ideally phishing-resistant), lockout and throttling policies, blocking known-breached passwords, and monitoring for unusual login patterns.</p>
+</details>
+<h3 id="5-ssrf">5. SSRF</h3>
+<p>A web application has a feature that fetches an image from a URL the user supplies. An attacker supplies a URL pointing to the cloud instance metadata service. What attack is this, and how can it be mitigated?</p>
+<details>
+<summary>Show answer</summary>
+<p>This is <strong>server-side request forgery (SSRF)</strong>. The attacker makes the server send requests to destinations the attacker cannot reach directly, such as internal services or cloud metadata endpoints that may expose temporary credentials.</p>
+<p>Mitigations include allowlisting permitted destinations, blocking requests to internal and link-local addresses, requiring session-based metadata access (such as IMDSv2 on AWS), validating and normalizing URLs, and restricting outbound network access from the server.</p>
+</details>
+<h3 id="6-ai-security-risks-objective-26">6. AI security risks (Objective 2.6)</h3>
+<p>What is the difference between <strong>prompt injection</strong>, <strong>jailbreaking</strong>, and <strong>evasion</strong> in AI systems?</p>
+<details>
+<summary>Show answer</summary>
+<ul>
+<li><strong>Prompt injection:</strong> input crafted to override the model's instructions, either typed directly by a user or hidden in content the model reads (indirect).</li>
+<li><strong>Jailbreaking:</strong> prompts designed specifically to get past a model's safety restrictions.</li>
+<li><strong>Evasion:</strong> input crafted at inference time so that a model misclassifies it, for example malware modified to be labeled benign by an ML detector.</li>
+</ul>
+<p>Prompt injection and jailbreaking target the instructions or guardrails of a generative model; evasion targets the classification decision of a model.</p>
+</details>
+<hr />
+<h2 id="domain-3--security-architecture-19">Domain 3 · Security Architecture (19%)</h2>
+<h3 id="7-shared-responsibility">7. Shared responsibility</h3>
+<p>In the cloud shared responsibility model, what does the customer remain responsible for in IaaS, PaaS, and SaaS?</p>
+<details>
+<summary>Show answer</summary>
+<ul>
+<li><strong>IaaS:</strong> the customer manages the guest operating system, patching, applications, virtual network configuration, identity and access, and data.</li>
+<li><strong>PaaS:</strong> the provider manages the operating system and runtime; the customer manages application code, configuration, identity and access, and data.</li>
+<li><strong>SaaS:</strong> the provider manages most of the stack; the customer still owns its data, user accounts and MFA, access permissions, and tenant configuration.</li>
+</ul>
+<p>Across all models, the customer is responsible for its data and for managing who can access it.</p>
+</details>
+<h3 id="8-rpo-vs-rto">8. RPO vs. RTO</h3>
+<p>Explain RPO and RTO, and say which one mainly drives backup frequency and which one mainly drives the choice of disaster recovery site.</p>
+<details>
+<summary>Show answer</summary>
+<ul>
+<li><strong>RPO (recovery point objective):</strong> the maximum acceptable amount of data loss measured in time. It mainly drives <strong>how often backups or replication run</strong>.</li>
+<li><strong>RTO (recovery time objective):</strong> the maximum acceptable downtime before service is restored. It mainly drives <strong>the disaster recovery site tier</strong> (hot, warm, or cold) and recovery procedures.</li>
+</ul>
+<p>A one-hour RPO means backups or replication must capture data at least every hour; a four-hour RTO means service must be back within four hours.</p>
+</details>
+<h3 id="9-segmentation">9. Segmentation</h3>
+<p>What is the difference between a screened subnet (DMZ) and microsegmentation?</p>
+<details>
+<summary>Show answer</summary>
+<p>A <strong>screened subnet (DMZ)</strong> is a buffer zone between the internet and the internal network where public-facing servers such as web or mail servers are placed, so a compromise there does not directly expose the internal LAN.</p>
+<p><strong>Microsegmentation</strong> divides the internal network into small, isolated zones, often down to individual workloads, with policies controlling traffic between them. Its main goal is to limit <strong>east-west lateral movement</strong> inside the network.</p>
+</details>
+<hr />
+<h2 id="domain-4--security-operations-27">Domain 4 · Security Operations (27%)</h2>
+<h3 id="10-security-tooling">10. Security tooling</h3>
+<p>Match each need to the right tool: (a) correlate logs from many sources and alert on multi-step attacks, (b) detect suspicious behavior on a laptop and isolate it, (c) automate repetitive alert triage with playbooks, (d) protect a public web application from SQL injection.</p>
+<details>
+<summary>Show answer</summary>
+<ul>
+<li>(a) <strong>SIEM</strong>: centralized log aggregation, normalization, correlation, and alerting.</li>
+<li>(b) <strong>EDR</strong>: endpoint behavioral detection, investigation, and host isolation.</li>
+<li>(c) <strong>SOAR</strong>: automated playbooks that enrich, triage, and respond to alerts.</li>
+<li>(d) <strong>WAF</strong>: inspects HTTP/HTTPS traffic for web application attacks and can provide virtual patching.</li>
+</ul>
+</details>
+<h3 id="11-saml-oauth-and-oidc">11. SAML, OAuth, and OIDC</h3>
+<p>Which of SAML, OAuth 2.0, and OpenID Connect is about delegated authorization rather than authentication, and what does each of the other two do?</p>
+<details>
+<summary>Show answer</summary>
+<p><strong>OAuth 2.0</strong> is about <strong>delegated authorization</strong>. It issues scoped access tokens so an application can act on a user's behalf without receiving the user's password.</p>
+<p><strong>SAML 2.0</strong> uses signed XML assertions from an identity provider to a service provider and is common for workforce single sign-on to enterprise SaaS applications.</p>
+<p><strong>OpenID Connect</strong> is an authentication layer on top of OAuth 2.0 that adds a signed ID token (JWT), commonly used for "Sign in with..." logins.</p>
+</details>
+<h3 id="12-incident-response-and-evidence">12. Incident response and evidence</h3>
+<p>During containment of a suspected compromise, a technician wants to power off the affected laptop immediately. What evidence could be lost, and what does the order of volatility say to collect first?</p>
+<details>
+<summary>Show answer</summary>
+<p>Powering off loses <strong>volatile evidence</strong> such as memory contents, running processes, network connections, and encryption keys held in RAM.</p>
+<p>The <strong>order of volatility</strong> says to collect the most volatile data first: CPU registers and cache, then RAM, then network state and running processes, then disk, then remote logs and backups. Evidence should be hashed, and chain of custody documented.</p>
+</details>
+<hr />
+<h2 id="domain-5--security-program-management-and-oversight-14">Domain 5 · Security Program Management and Oversight (14%)</h2>
+<h3 id="13-risk-calculations">13. Risk calculations</h3>
+<p>Define SLE, ARO, and ALE, and calculate the ALE if a server worth $20,000 would lose 50% of its value in a single incident expected to happen once every four years.</p>
+<details>
+<summary>Show answer</summary>
+<ul>
+<li><strong>SLE (single loss expectancy)</strong> = asset value × exposure factor</li>
+<li><strong>ARO (annualized rate of occurrence)</strong> = expected incidents per year</li>
+<li><strong>ALE (annualized loss expectancy)</strong> = SLE × ARO</li>
+</ul>
+<p>Calculation: SLE = $20,000 × 0.5 = $10,000. ARO = 1/4 = 0.25. <strong>ALE = $10,000 × 0.25 = $2,500 per year.</strong></p>
+</details>
+<h3 id="14-third-party-agreements">14. Third-party agreements</h3>
+<p>What is the difference between an SLA, an MOU, an NDA, and an MSA?</p>
+<details>
+<summary>Show answer</summary>
+<ul>
+<li><strong>SLA (service level agreement):</strong> defines expected service levels, such as uptime and response times, and often remedies if they are missed.</li>
+<li><strong>MOU (memorandum of understanding):</strong> expresses an intent to work together; usually less formal and often not legally binding.</li>
+<li><strong>NDA (non-disclosure agreement):</strong> requires parties to keep shared confidential information secret.</li>
+<li><strong>MSA (master service agreement):</strong> sets the general terms that govern an ongoing relationship, with specific work defined in separate statements of work.</li>
+</ul>
+</details>
+<h3 id="15-audits-and-assessments">15. Audits and assessments</h3>
+<p>How do an internal audit, an external audit, and a penetration test differ in purpose?</p>
+<details>
+<summary>Show answer</summary>
+<ul>
+<li><strong>Internal audit:</strong> performed by the organization's own independent audit function to check that controls and policies are followed.</li>
+<li><strong>External audit:</strong> performed by an independent outside party, often for compliance, certification, or customer assurance.</li>
+<li><strong>Penetration test:</strong> an authorized, simulated attack that tries to exploit weaknesses to show real-world impact. It requires agreed rules of engagement and written authorization beforehand.</li>
+</ul>
+<p>Audits assess whether controls exist and operate as intended; penetration tests actively try to break through them.</p>
+</details>
+<hr />
+<h2 id="keep-practicing">Keep practicing</h2>
+<ul>
+<li>Flip more free sample cards and browse reference tables on the <a href="https://certatlas.apps.grok.bot/security-plus-sy0-801.html">interactive SY0-801 study hub</a>.</li>
+<li>Follow the <a href="study-roadmap-4-weeks.html">4-week roadmap</a> to schedule reviews.</li>
+</ul>
+<hr />
+<p><em>Unofficial study aid. Not affiliated with, sponsored by, or endorsed by CompTIA, Inc. "CompTIA" and "Security+" are registered trademarks of CompTIA, Inc. Original study prompts only; no exam dumps or recalled exam questions, and no guarantee of passing.</em></p>
+</main>
+<footer>
+<h2>Disclaimer</h2><p>This repository is an <strong>unofficial, independent study aid</strong>. It is <strong>not affiliated with, sponsored by, endorsed by, or approved by CompTIA, Inc.</strong> "CompTIA" and "Security+" are registered trademarks of CompTIA, Inc., used here only to identify the exam this guide is written for.</p>
+<p>All content is original study material aligned to the publicly published SY0-801 exam objectives. It contains <strong>no exam dumps and no recalled or real exam questions</strong>, and it <strong>does not guarantee</strong> that you will pass the exam.</p><p>This study material was created by CertAtlas using AI.</p><p><a href="https://github.com/certatlas-study/comptia-security-plus-sy0-801-study-guide">View this study guide on GitHub</a></p>
+</footer>
+</body>
+</html>
