@@ -80,7 +80,7 @@ The original study content in this repository is released under the [MIT License
 
 ## Optional full bundle
 
-If you want a larger set after trying the free material, CertAtlas also offers an optional [$24 complete SY0-801 bundle](https://certatlas.gumroad.com/l/sy0-801).
+If you want a larger set after trying the free material, CertAtlas also offers an optional [$19 complete SY0-801 bundle](https://certatlas.gumroad.com/l/sy0-801).
 
 ---
 
